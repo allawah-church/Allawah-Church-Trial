@@ -1,0 +1,10 @@
+// Cloudflare hosting settings. The website is the ready-built files in this
+// folder (GitHub Actions builds them); Cloudflare only serves them.
+// "name" must match the project name in the Cloudflare dashboard.
+{
+  "name": "allawah-church",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}
