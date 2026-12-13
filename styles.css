@@ -301,9 +301,10 @@ html{scroll-padding-top:96px}
 .cta-row{display:flex;align-items:center;justify-content:flex-end;gap:clamp(18px,2.6vw,38px);margin-top:clamp(60px,9vw,130px)}
 
 /* Jesus at the centre */
-.duo.jc{grid-template-columns:52% 48%;min-height:clamp(560px,57vw,820px);position:relative}
+.duo.jc{grid-template-columns:52% 48%;min-height:0;position:relative;align-items:center}
 .jc .duo-txt{justify-content:center;padding-right:clamp(24px,5vw,64px)}
-.jc-h{white-space:nowrap;position:relative;z-index:2;margin-bottom:clamp(40px,5.4vw,80px)!important}
+.jc .duo-pic{aspect-ratio:4/3;min-height:0}
+.jc-h{text-wrap:balance;position:relative;z-index:2;margin-bottom:clamp(40px,5.4vw,80px)!important}
 .jc .sub{max-width:20.5em}
 .jc .duo-end{align-items:center;text-align:center;max-width:20.5em}
 
@@ -345,7 +346,7 @@ html{scroll-padding-top:96px}
   .xm-card{padding:36px 18px 40px}
   .band-in{padding:64px 22px}
   .cta-row{justify-content:flex-start;margin-top:40px}
-  .jc-h{white-space:normal}
+  .jc-h{white-space:normal;text-wrap:wrap}
   .mission blockquote{font-size:7.2vw}
   .mission .q{font-size:1.2em}
 }
