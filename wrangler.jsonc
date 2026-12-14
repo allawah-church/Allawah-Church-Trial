@@ -5,6 +5,8 @@
   "name": "allawah-church",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    // Show 404.html for addresses that don't exist
+    "not_found_handling": "404-page"
   }
 }

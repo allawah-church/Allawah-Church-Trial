@@ -29,7 +29,7 @@ jobs:
         run: |
           git config user.name "website-builder"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- '*.html' '*.ics' events.json
+          git add -A -- '*.html' '*.ics' events.json robots.txt sitemap.xml
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Rebuild website pages"
           git pull --rebase origin main

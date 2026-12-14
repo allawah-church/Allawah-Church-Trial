@@ -15,6 +15,15 @@ def load(path):
         return json.load(f)
 
 SITE = load(C('site.json'))
+# The real web address. Used for Google (canonical links, sitemap) and share previews,
+# but only once "hide_from_search" is switched off at launch, so preview links keep working.
+WEBSITE = 'https://www.allawahchurch.com'
+LIVE = not SITE.get('hide_from_search')
+
+def clean_url(out):
+    """about.html -> https://www.allawahchurch.com/about (Cloudflare serves pages without .html)."""
+    name = out[:-5] if out.endswith('.html') else out
+    return WEBSITE + '/' + ('' if name == 'index' else name)
 # Today's date in Sydney (the build server runs on UTC time)
 TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=float(SITE.get('utc_offset_hours') or 10))).date()
 
@@ -503,14 +512,19 @@ def icon_version():
     return h.hexdigest()[:10]
 IV = icon_version()  # changes when the icons change, so browsers fetch the new ones
 
-def head(page):
+def head(page, out=None, base=''):
     title, desc = esc(page.get('title')), esc(page.get('description'))
     share = esc(img(page.get('share_image') or SITE.get('share_image')))
-    robots = '\n<meta name="robots" content="noindex">' if SITE.get('hide_from_search') else ''
+    robots = '\n<meta name="robots" content="noindex">' if (not LIVE or out is None) else ''
+    live = ''
+    if LIVE:
+        share = esc(WEBSITE + '/' + img(page.get('share_image') or SITE.get('share_image')))
+        if out:
+            live = f'\n<link rel="canonical" href="{clean_url(out)}">\n<meta property="og:url" content="{clean_url(out)}">'
     return f'''<!doctype html>
 <html lang="en-AU">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">{base}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -522,7 +536,7 @@ def head(page):
 <meta property="og:site_name" content="{esc(SITE.get('church_name'))}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{share}">
+<meta property="og:image" content="{share}">{live}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Noto+Sans:wght@300;400;700&family=Lobster&display=swap" rel="stylesheet">
@@ -673,9 +687,33 @@ for page, out in pages:
                 rendered.append(sn)
     over = bool(blocks) and blocks[0].get('_block') == 'hero_home'
     body = '\n'.join(r for r in rendered if r)
-    html_out = head(page) + header(out, over) + f'\n<main{THEME_MAIN.get(page.get("theme"), "")}>\n{body}\n</main>\n' + footer()
+    html_out = head(page, out) + header(out, over) + f'\n<main{THEME_MAIN.get(page.get("theme"), "")}>\n{body}\n</main>\n' + footer()
     with open(target, 'w') as f:
         f.write(html_out)
+
+# 404 page: shown for any address that doesn't exist (Cloudflare: not_found_handling in wrangler.jsonc).
+# It can be shown at any depth (e.g. /old/page), so a <base> makes its links and photos load from the site's top folder.
+BASE_404 = ('\n<script>document.write(\'<base href="\' + (location.hostname.endsWith(\'github.io\') ? \'/\' + location.pathname.split(\'/\')[1] + \'/\' : \'/\') + \'">\')</script>')
+nf = {'title': 'Page not found | ' + (SITE.get('church_name') or 'Allawah Community Church'),
+      'description': 'This page has moved or no longer exists.'}
+nf_blocks = [
+    {'_block': 'photo_hero', 'title': 'Page *not found*', 'image': 'images/gatherings-hero.jpg'},
+    {'_block': 'text', 'intro': "Sorry, we couldn't find that page. It may have moved when our website was updated.",
+     'buttons': [{'label': 'Home', 'link': 'index.html'}, {'label': 'Our Gatherings', 'link': 'services.html'},
+                 {'label': 'Connect with us', 'link': 'connect.html'}]},
+]
+with open(os.path.join(ROOT, '404.html'), 'w') as f:
+    f.write(head(nf, None, BASE_404) + header('', False) + f'\n<main{THEME_MAIN.get("light", "")}>\n'
+            + '\n'.join(BLOCKS[b['_block']](b, {}) for b in nf_blocks) + '\n</main>\n' + footer())
+
+# robots.txt and sitemap.xml for Google. While "hide_from_search" is on, search engines are asked to stay away.
+with open(os.path.join(ROOT, 'robots.txt'), 'w') as f:
+    f.write(f'User-agent: *\nAllow: /\n\nSitemap: {WEBSITE}/sitemap.xml\n' if LIVE
+            else '# Preview only: hidden from search engines until launch.\nUser-agent: *\nDisallow: /\n')
+with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
+    urls = ''.join(f'  <url><loc>{clean_url(out)}</loc></url>\n' for p, out in pages if out not in HIDDEN)
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + urls + '</urlset>\n')
 
 # events.json for the "Upcoming events" sections (worked out in the visitor's browser)
 events = []

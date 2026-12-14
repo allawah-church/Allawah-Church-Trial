@@ -1,0 +1,83 @@
+# Old allawahchurch.com addresses -> new website (301 = moved permanently).
+# Used by Cloudflare only. Add a line here if an old link stops working.
+# Format: /old-address  /new-address  301
+
+# Contact, forms and volunteering
+/connect-card               /connect  301
+/contact                    /connect  301
+/forms                      /connect  301
+/survey                     /connect  301
+/volunteer-at-allawah       /connect  301
+/ready-to-volunteer         /connect  301
+/monday-morning-prayer      /connect  301
+/subscriptions              /connect  301
+
+# Events and news
+/events                     /#whats-on  301
+/events-calender            /#whats-on  301
+/upcoming-events            /#whats-on  301
+/upcomin                    /#whats-on  301
+/news                       /#whats-on  301
+/blog                       /#whats-on  301
+/weekly-bulletin            /#whats-on  301
+/uganda-bbq-fundraiser      /#whats-on  301
+
+# Christmas
+/carols-service             /christmas  301
+/go-tell-it-on-the-mountain /christmas  301
+/o-come-all-ye-faithful     /christmas  301
+/angels-we-have-heard-on-high /christmas  301
+/away-in-a-manger           /christmas  301
+/little-drummer-boy         /christmas  301
+/do-you-hear-what-i-hear    /christmas  301
+/o-holy-night               /christmas  301
+/silent-night               /christmas  301
+/joy-to-the-world           /christmas  301
+
+# About us, pastors and beliefs
+/about-us                   /about  301
+/who-we-are                 /about  301
+/our-core-values            /about  301
+/pastors                    /about#leaders  301
+/beliefs                    /about#beliefs  301
+/jesus                      /about#beliefs  301
+/what-is-the-gospel         /about#beliefs  301
+/child-safe-policy          /about#safe-ministry  301
+/philippines-mission-trip-2019 /about  301
+/philippines-update         /about  301
+/katosi                     /about  301
+
+# Gatherings and ministries
+/visit                      /services#sunday  301
+/service-times              /services#sunday  301
+/faqs                       /services#sunday  301
+/newish                     /services#sunday  301
+/map---directions           /services#location  301
+/ministries                 /services  301
+/men                        /services  301
+/kids                       /services#kids  301
+/kids-church                /services#kids  301
+/family-service             /services#kids  301
+/youth                      /services#youth  301
+/boys                       /services#youth  301
+/mainly-music               /services#mainly-music  301
+/growth-groups              /services#groups  301
+/podcasts                   /services#online  301
+/sermons                    /services#online  301
+/video-testimonies          /services#online  301
+/resources                  /services#online  301
+
+# Care
+/care                       /connect  301
+/ce                         /connect  301
+/food-for-needy             /connect  301
+/outreach                   /connect  301
+/outreach-christian         /connect  301
+/outreach-misc              /connect  301
+
+# Giving (no giving page on the new site yet - goes to Connect until one is added)
+/giving                     /connect  301
+/online-giving              /connect  301
+/donation-confirmation      /connect  301
+/donation-cancellation      /connect  301
+/financial-report           /connect  301
