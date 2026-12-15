@@ -34,7 +34,7 @@
       "buttons": [
         {
           "label": "Plan your visit",
-          "link": "services.html#sunday"
+          "link": "services.html"
         }
       ],
       "image": "images/sunday-chat.jpg",

@@ -8,7 +8,7 @@ Live preview: https://allawah-church.github.io/Allawah-Church-Trial/
 2. Open **Allawah-Church-Trial**.
 3. Use the menu on the left:
    - **Site settings** – church name, address, email, social links, top menu, footer, school terms.
-   - **Pages** – Home, About Us, Our Gatherings, Christmas, Connect with us. Each page is a list of sections you can edit, reorder, hide or delete.
+   - **Pages** – Home, About Us, Our Gatherings, Ministries, Christmas, Connect with us. Each page is a list of sections you can edit, reorder, hide or delete.
    - **Events** – add as many as you like. They can repeat weekly, fortnightly, or monthly on a set week (e.g. 1st Sunday). Past events disappear on their own.
    - **New pages** – start a new Event page (like Christmas), Story page (like About Us) or Sections page (like Our Gatherings).
 4. Click **Save**. The website updates in about a minute.

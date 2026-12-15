@@ -1,118 +1,53 @@
 {
   "show": true,
   "title": "Our Gatherings | Allawah Community Church",
-  "description": "Sundays 10:30am at St George Christian School, Allawah. Sunday Gatherings, Allawah Kids, Youth, Mainly Music, Connect Groups, Allawah Nights, location and parking.",
-  "submenu": true,
+  "description": "Join us on Sunday at 10:30am at St George Christian School, Allawah. What to expect, Allawah Kids, Allawah Nights, location and parking.",
+  "submenu": false,
   "theme": "light",
   "blocks": [
     {
       "show": true,
-      "title": "_Our_ Gatherings",
+      "title": "_welcome_ home",
       "subtitle": "Join us on *Sunday*",
-      "capitals": true,
-      "image": "images/gatherings-hero.jpg",
-      "image_position": "center 45%",
+      "capitals": false,
+      "image": "images/visit-hero.jpg",
+      "image_position": "center 55%",
       "_block": "photo_hero"
     },
     {
       "show": true,
-      "style": "intro",
-      "intro": "Following Jesus is a journey we take together. Whether you're looking to connect with a church community, grow in your faith or explore Christianity for the first time, there's a place for you at Allawah.\n\nDiscover the different ways to get involved, build relationships and take your next step in following Jesus.",
-      "submenu_from_headings": false,
-      "_block": "text"
-    },
-    {
-      "show": true,
-      "items": [
-        {
-          "show": true,
-          "heading": "*Sunday*\nGatherings",
-          "when": "Sundays | 10:30am",
-          "text": "Our Sunday gatherings are at the heart of our life together as a church. You're welcome to arrive from 10am — grab a coffee, get to know us and enjoy a chat before we begin at 10:30am. Each service has band-led worship, prayer, an offering, and a message that unpacks the Bible and applies it to everyday life. The service finishes around 12pm. Everyone is welcome!",
-          "buttons": [
-            {
-              "label": "Let us know you're coming",
-              "link": "connect.html?interest=Visiting%20Sunday"
-            }
-          ],
-          "image": "images/gatherings-sunday.jpg",
-          "image_position": "50% 40%",
-          "anchor": "sunday",
-          "menu_label": "Sunday"
-        },
-        {
-          "show": true,
-          "heading": "*Allawah*\nKids",
-          "when": "Sundays | 10:30am, during the service",
-          "text": "Allawah Kids is for children from Preschool to Year 8. Check in at the Allawah Kids desk before the service. Children join us for the singing before heading to their program. Please pick up straight after the service ends.",
-          "image": "images/gatherings-kids.jpg",
-          "image_position": "50% 60%",
-          "anchor": "kids",
-          "menu_label": "Kids"
-        },
-        {
-          "show": true,
-          "heading": "*Allawah*\nYouth",
-          "when": "Fridays | 6pm–9pm",
-          "text": "For high school students to explore what it means to follow Jesus, grow in their faith and build friendships.",
-          "image": "images/youth-group.jpg",
-          "image_position": "50% 62%",
-          "anchor": "youth",
-          "menu_label": "Youth"
-        },
-        {
-          "show": true,
-          "heading": "*Mainly*\nMusic",
-          "when": "Mondays in term | 10:30am–12pm",
-          "text": "Music, story time, play and interaction fun for children ages 0–5 and their families. $5 per family.",
-          "image": "images/mainly-music.jpg",
-          "image_position": "50% 55%",
-          "anchor": "mainly-music",
-          "menu_label": "Mainly Music"
-        },
-        {
-          "show": true,
-          "heading": "*Connect*\nGroups",
-          "when": "During the week | Various locations",
-          "text": "Home Bible studies in Mortdale, Riverwood, Padstow and Oatley.",
-          "image": "images/bible-study.jpg",
-          "image_position": "60% 50%",
-          "anchor": "groups",
-          "menu_label": "Connect Groups"
-        },
-        {
-          "show": true,
-          "heading": "*Allawah*\nNights",
-          "when": "Last Sunday of the month | 5pm",
-          "text": "Our monthly evening service. We gather for contemporary worship, shared testimonies and a message from God's Word — roughly an hour. Afterwards we enjoy dinner together, so plan to stay for a meal.",
-          "image": "images/allawah-nights-hd.jpg",
-          "image_position": "50% 8%",
-          "anchor": "nights",
-          "menu_label": "Allawah Nights"
-        }
-      ],
-      "_block": "tiles"
-    },
-    {
-      "show": true,
-      "anchor": "location",
-      "menu_label": "Location",
       "style": "normal",
+      "intro": "Our Sunday gatherings are at the heart of our life together as a church. We come together to worship Jesus, learn from God's Word, pray and encourage one another as we grow in our faith. Everyone is welcome!",
       "items": [
+        {
+          "heading": "*Sunday* Gatherings",
+          "time": "10:30am",
+          "text": "Our weekly Sunday morning gathering starts at 10:30am, but you're welcome to arrive from 10am. Grab a coffee, get to know us and enjoy a chat before we begin at 10:30am. The service finishes around 12pm. Our gathering is all about honouring Jesus. Each service has band-led worship, prayer, an offering, and a message that unpacks the Bible and applies it to everyday life.",
+          "anchor": "sunday"
+        },
+        {
+          "heading": "*Allawah* KIDS",
+          "time": "10:30am",
+          "text": "Allawah Kids is for children from Preschool to Year 8 and runs during our Sunday gathering. Check in at the Allawah Kids desk before the service. Children join us for the singing before heading to their program. Please pick up straight after the service ends.",
+          "anchor": "kids"
+        },
+        {
+          "heading": "*Allawah* Nights",
+          "time": "5pm",
+          "text": "Our monthly evening service runs on the last Sunday of each month. We gather for contemporary worship, shared testimonies and a message from God's Word. It is roughly an hour service. Afterwards, we enjoy dinner together so plan to stay for a meal.",
+          "anchor": "nights"
+        },
         {
           "heading": "_Location_ & Parking",
-          "text": "Allawah Church meets at St George Christian School, 67 Woids Avenue, Allawah, where we hold our Sunday gatherings. On-site parking is available via Church Lane, with entry to the lane from First Avenue. Street parking is also available in the surrounding neighbourhood. Please be mindful and respectful of our neighbours when parking and entering or leaving the venue."
+          "text": "Allawah Church meets at St George Christian School, where we hold our Sunday gatherings. On-site parking is available via Church Lane, with entry to the lane from First Avenue. Street parking is also available in the surrounding neighbourhood. Please be mindful and respectful of our neighbours when parking and entering or leaving the venue.",
+          "anchor": "location"
         }
       ],
       "submenu_from_headings": false,
       "buttons": [
         {
-          "label": "Get directions",
-          "link": "{directions}"
-        },
-        {
-          "label": "Connect with us",
-          "link": "connect.html"
+          "label": "Let us know you're coming",
+          "link": "connect.html?interest=Visiting%20Sunday"
         }
       ],
       "_block": "text"

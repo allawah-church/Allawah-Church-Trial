@@ -818,6 +818,10 @@ components:
         collapsible:
           collapsed: true
           summary: '{label}'
+    - name: directions_button
+      label: Get directions button
+      type: boolean
+      default: true
     - name: interests_label
       label: Interest buttons heading
       type: string
@@ -1136,6 +1140,68 @@ content:
     label: Our Gatherings
     type: file
     path: content/pages/gatherings.json
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this page without deleting it.
+      default: true
+    - name: hide_after
+      label: Switch off from
+      type: date
+      default: ''
+      options:
+        format: yyyy-MM-dd
+      description: Optional. Pick a date after today; the page switches itself off on that date. To switch it off straight away, use Show on website.
+    - name: title
+      label: Browser tab title
+      type: string
+      description: Also used by Google and when the page is shared.
+    - name: description
+      label: Short description
+      type: text
+      description: One or two sentences for Google and link previews.
+    - name: share_image
+      label: Picture when shared
+      type: image
+      description: 'Shown when the link is shared in Messenger or WhatsApp. Best shape: 1200 × 630px. Leave empty for the default.'
+    - name: submenu
+      label: Show a sub-menu bar under the top photo
+      type: boolean
+      description: Lists the sections that have a sub-menu label.
+      default: false
+    - name: theme
+      type: string
+      hidden: true
+      default: light
+    - name: blocks
+      label: Sections
+      type: block
+      list:
+        collapsible:
+          collapsed: true
+      description: Drag to reorder. Use "Show on website" in a section to hide it, or delete it.
+      blocks:
+      - name: photo_hero
+        component: block_photo_hero
+      - name: text
+        component: block_text
+      - name: tiles
+        component: block_tiles
+      - name: people
+        component: block_people
+      - name: points
+        component: block_points
+      - name: events
+        component: block_events
+      - name: watch
+        component: block_watch
+      - name: socials_band
+        component: block_socials_band
+  - name: ministries
+    label: Ministries
+    type: file
+    path: content/pages/ministries.json
     fields:
     - name: show
       label: Show on website

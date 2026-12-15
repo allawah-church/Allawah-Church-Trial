@@ -9,6 +9,9 @@
    "description": "Worship, testimonies and a message from God's Word, then dinner together.",
    "repeat": "monthly",
    "monthly_week": "last",
+   "skip_dates": [
+    "2026-12-27"
+   ],
    "term_time": false,
    "button_label": "Find out more",
    "button_link": "services.html#nights",

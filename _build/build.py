@@ -388,6 +388,9 @@ def b_connect_form(b, ctx):
     facts = ''.join(
         f'<li><b>{esc(f.get("label"))}</b><span>' + (f'<a {a_attrs(link(f["link"]))}>{esc(f.get("value"))}</a>' if f.get('link') and link(f['link']) else fmt(f.get('value'))) + '</span></li>'
         for f in b.get('facts') or [])
+    facts = f'<ul class="facts">{facts}</ul>' if facts else ''
+    directions = (f'<div class="btns"><a class="btn" href="{esc(SITE.get("maps_link"))}" target="_blank" rel="noopener">{PIN}Get directions</a></div>'
+                  if b.get('directions_button', True) else '')
     chips = ''.join(f'<button type="button" class="chip" data-interest="{esc(c)}" aria-pressed="false">{esc(c)}</button>' for c in b.get('interests') or [])
     email = esc(SITE.get('email'))
     return f'''<section class="page-hero">
@@ -396,10 +399,7 @@ def b_connect_form(b, ctx):
       <p class="kicker">{esc(b.get('kicker'))}</p>
       <h1 class="h1" style="margin-top:16px;font-size:clamp(48px,8vw,120px)">{fmt(b.get('heading'))}</h1>
       <p class="lead">{fmt(b.get('text'))}</p>
-      <ul class="facts">
-        {facts}
-      </ul>
-      <div class="btns"><a class="btn" href="{esc(SITE.get('maps_link'))}" target="_blank" rel="noopener">{PIN}Get directions</a></div>
+      {facts}{directions}
     </div>
     <div>
       <form class="form" id="connectForm" data-to="{email}">
@@ -636,7 +636,7 @@ REDIRECT = ('<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><titl
             '<body><p><a href="{u}">Continue</a></p></body></html>')
 
 # ---------------------------------------------------------------- pages
-MAIN_PAGES = [('home', 'index.html'), ('about', 'about.html'), ('gatherings', 'services.html'),
+MAIN_PAGES = [('home', 'index.html'), ('about', 'about.html'), ('gatherings', 'services.html'), ('ministries', 'ministries.html'),
               ('christmas', 'christmas.html'), ('connect', 'connect.html')]
 pages = []
 for key, out in MAIN_PAGES:

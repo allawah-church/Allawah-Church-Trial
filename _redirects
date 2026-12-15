@@ -48,20 +48,19 @@
 /katosi                     /about  301
 
 # Gatherings and ministries
-/visit                      /services#sunday  301
-/service-times              /services#sunday  301
-/faqs                       /services#sunday  301
-/newish                     /services#sunday  301
+/visit                      /services  301
+/service-times              /services  301
+/faqs                       /services  301
+/newish                     /services  301
 /map---directions           /services#location  301
-/ministries                 /services  301
-/men                        /services  301
-/kids                       /services#kids  301
-/kids-church                /services#kids  301
-/family-service             /services#kids  301
-/youth                      /services#youth  301
-/boys                       /services#youth  301
-/mainly-music               /services#mainly-music  301
-/growth-groups              /services#groups  301
+/men                        /ministries  301
+/kids                       /ministries#kids  301
+/kids-church                /ministries#kids  301
+/family-service             /ministries#kids  301
+/youth                      /ministries#youth  301
+/boys                       /ministries#youth  301
+/mainly-music               /ministries#mainly-music  301
+/growth-groups              /ministries#groups  301
 /podcasts                   /services#online  301
 /sermons                    /services#online  301
 /video-testimonies          /services#online  301

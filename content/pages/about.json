@@ -64,8 +64,14 @@
         {
           "show": true,
           "name": "Roy Gomez",
-          "role": "Pastoral Team",
+          "role": "Pastor",
           "photo": "images/pastor-roy.jpg"
+        },
+        {
+          "show": true,
+          "name": "Darrien Conley",
+          "role": "Youth & Young Adults Pastor",
+          "photo": "images/pastor-darrien.jpg"
         },
         {
           "show": true,
@@ -84,12 +90,6 @@
           "name": "China Reweti",
           "role": "Pastoral Team",
           "photo": "images/pastor-china.jpg"
-        },
-        {
-          "show": true,
-          "name": "Darrien Conley",
-          "role": "Youth & Young Adults Pastor",
-          "photo": "images/pastor-darrien.jpg"
         }
       ],
       "_block": "people"

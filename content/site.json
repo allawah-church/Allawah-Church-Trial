@@ -51,6 +51,11 @@
       "show": true
     },
     {
+      "label": "Ministries",
+      "link": "ministries.html",
+      "show": true
+    },
+    {
       "label": "Watch Online",
       "link": "{watch}",
       "show": true
@@ -71,6 +76,11 @@
     {
       "label": "Our Gatherings",
       "link": "services.html",
+      "show": true
+    },
+    {
+      "label": "Ministries",
+      "link": "ministries.html",
       "show": true
     },
     {

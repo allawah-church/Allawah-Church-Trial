@@ -1,7 +1,7 @@
 {
   "show": true,
   "title": "Connect with us | Allawah Community Church",
-  "description": "Planning a visit, keen to join a group, asking about baptism or need prayer? Send Allawah Community Church a message.",
+  "description": "Send Allawah Community Church a message and someone from the team will be in touch.",
   "submenu": false,
   "theme": "dark",
   "blocks": [
@@ -9,27 +9,8 @@
       "show": true,
       "kicker": "Connect with us",
       "heading": "We'd love to meet you",
-      "text": "Planning a visit, keen to join a group, asking about baptism, or need prayer? Send us a message and someone from the team will be in touch.",
-      "facts": [
-        {
-          "label": "Email",
-          "value": "info@allawahchurch.com",
-          "link": "mailto:info@allawahchurch.com?subject=General%20enquiry"
-        },
-        {
-          "label": "Sundays",
-          "value": "10:30am at St George Christian School"
-        },
-        {
-          "label": "Address",
-          "value": "67 Woids Avenue, Allawah NSW 2218",
-          "link": "{directions}"
-        },
-        {
-          "label": "Care",
-          "value": "Allawah Care · [care@allawahchurch.com](mailto:care@allawahchurch.com?subject=Allawah%20Care)"
-        }
-      ],
+      "text": "Send us a message and someone from the team will be in touch.",
+      "directions_button": false,
       "interests_label": "I'm interested in",
       "interests": [
         "Visiting Sunday",
@@ -37,7 +18,8 @@
         "Allawah Nights",
         "Kids",
         "Youth",
-        "Growth Groups",
+        "Mainly Music",
+        "Connect Groups",
         "Baptism",
         "Prayer"
       ],
