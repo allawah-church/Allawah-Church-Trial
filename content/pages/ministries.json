@@ -1,7 +1,7 @@
 {
   "show": true,
   "title": "Ministries | Allawah Community Church",
-  "description": "Allawah Kids, Allawah Youth, Mainly Music and Connect Groups at Allawah Community Church.",
+  "description": "Allawah Youth, Mainly Music and Connect Groups at Allawah Community Church.",
   "submenu": true,
   "theme": "light",
   "blocks": [
@@ -23,16 +23,6 @@
     {
       "show": true,
       "items": [
-        {
-          "show": true,
-          "heading": "*Allawah*\nKids",
-          "when": "Sundays | 10:30am, during the service",
-          "text": "Allawah Kids is for children from Preschool to Year 8. Check in at the Allawah Kids desk before the service. Children join us for the singing before heading to their program. Please pick up straight after the service ends.",
-          "image": "images/gatherings-kids.jpg",
-          "image_position": "50% 60%",
-          "anchor": "kids",
-          "menu_label": "Kids"
-        },
         {
           "show": true,
           "heading": "*Allawah*\nYouth",

@@ -54,9 +54,9 @@
 /newish                     /services  301
 /map---directions           /services#location  301
 /men                        /ministries  301
-/kids                       /ministries#kids  301
-/kids-church                /ministries#kids  301
-/family-service             /ministries#kids  301
+/kids                       /services#kids  301
+/kids-church                /services#kids  301
+/family-service             /services#kids  301
 /youth                      /ministries#youth  301
 /boys                       /ministries#youth  301
 /mainly-music               /ministries#mainly-music  301
