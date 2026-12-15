@@ -74,6 +74,10 @@
         }
       ],
       "_block": "event_page"
+    },
+    {
+      "show": true,
+      "_block": "socials_band"
     }
   ]
 }

@@ -575,15 +575,19 @@ def footer_links(items):
         out.append(f'<a{" class=\"soc\"" if icon else ""} {a_attrs(h)}>{icon}{esc(f["label"])}</a>')
     return ''.join(out)
 
-def footer():
+def footer(body=''):
+    # A social link is left out of the footer when the page already has a button to it
+    col2 = [f for f in SITE.get('footer_links_2') or []
+            if not (f.get('icon') and f'href="{esc(link(f.get("link")))}"' in body)]
+    col2 = footer_links(col2)
+    col2 = f'\n      <div class="foot-links">{col2}</div>' if col2 else ''
     logo = esc(img(SITE.get('logo')))
     return f'''<footer class="foot" style="margin-top:0">
   <div class="wrap">
     <div class="foot-grid">
       <div><img src="{logo}" alt="{esc(SITE.get('short_name'))}" width="600" height="383"></div>
       <div><span class="foot-lbl">{esc(SITE.get('footer_location_label'))}</span><br>{esc(SITE.get('venue'))}<br><a href="{esc(SITE.get('maps_link'))}" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">{esc(SITE.get('address'))}</a></div>
-      <div class="foot-links">{footer_links(SITE.get('footer_links'))}</div>
-      <div class="foot-links">{footer_links(SITE.get('footer_links_2'))}</div>
+      <div class="foot-links">{footer_links(SITE.get('footer_links'))}</div>{col2}
     </div>
     <div class="foot-copy">{esc(SITE.get('copyright'))}</div>
   </div>
@@ -687,7 +691,7 @@ for page, out in pages:
                 rendered.append(sn)
     over = bool(blocks) and blocks[0].get('_block') == 'hero_home'
     body = '\n'.join(r for r in rendered if r)
-    html_out = head(page, out) + header(out, over) + f'\n<main{THEME_MAIN.get(page.get("theme"), "")}>\n{body}\n</main>\n' + footer()
+    html_out = head(page, out) + header(out, over) + f'\n<main{THEME_MAIN.get(page.get("theme"), "")}>\n{body}\n</main>\n' + footer(body)
     with open(target, 'w') as f:
         f.write(html_out)
 

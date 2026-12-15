@@ -2,7 +2,7 @@
   "show": true,
   "title": "Our Gatherings | Allawah Community Church",
   "description": "Join us on Sunday at 10:30am at St George Christian School, Allawah. What to expect, Allawah Kids, Allawah Nights, location and parking.",
-  "submenu": false,
+  "submenu": true,
   "theme": "light",
   "blocks": [
     {
@@ -23,27 +23,31 @@
           "heading": "*Sunday* Gatherings",
           "time": "10:30am",
           "text": "Our weekly Sunday morning gathering starts at 10:30am, but you're welcome to arrive from 10am. Grab a coffee, get to know us and enjoy a chat before we begin at 10:30am. The service finishes around 12pm. Our gathering is all about honouring Jesus. Each service has band-led worship, prayer, an offering, and a message that unpacks the Bible and applies it to everyday life.",
-          "anchor": "sunday"
+          "anchor": "sunday",
+          "menu_label": "Sunday"
         },
         {
           "heading": "*Allawah* KIDS",
           "time": "10:30am",
           "text": "Allawah Kids is for children from Preschool to Year 8 and runs during our Sunday gathering. Check in at the Allawah Kids desk before the service. Children join us for the singing before heading to their program. Please pick up straight after the service ends.",
-          "anchor": "kids"
+          "anchor": "kids",
+          "menu_label": "Kids"
         },
         {
           "heading": "*Allawah* Nights",
           "time": "5pm",
           "text": "Our monthly evening service runs on the last Sunday of each month. We gather for contemporary worship, shared testimonies and a message from God's Word. It is roughly an hour service. Afterwards, we enjoy dinner together so plan to stay for a meal.",
-          "anchor": "nights"
+          "anchor": "nights",
+          "menu_label": "Allawah Nights"
         },
         {
           "heading": "_Location_ & Parking",
           "text": "Allawah Church meets at St George Christian School, where we hold our Sunday gatherings. On-site parking is available via Church Lane, with entry to the lane from First Avenue. Street parking is also available in the surrounding neighbourhood. Please be mindful and respectful of our neighbours when parking and entering or leaving the venue.",
-          "anchor": "location"
+          "anchor": "location",
+          "menu_label": "Location"
         }
       ],
-      "submenu_from_headings": false,
+      "submenu_from_headings": true,
       "buttons": [
         {
           "label": "Let us know you're coming",
@@ -70,10 +74,6 @@
         }
       ],
       "_block": "watch"
-    },
-    {
-      "show": true,
-      "_block": "socials_band"
     }
   ]
 }

@@ -92,6 +92,11 @@
       "label": "Connect with us",
       "link": "connect.html",
       "show": true
+    },
+    {
+      "label": "Safe ministry",
+      "link": "about.html#safe-ministry",
+      "show": true
     }
   ],
   "footer_links_2": [
@@ -117,11 +122,6 @@
       "label": "Spotify",
       "link": "https://open.spotify.com/show/4FTV8Dh5Ppu6lS1DZ7zf1P",
       "icon": "spotify",
-      "show": true
-    },
-    {
-      "label": "Safe ministry",
-      "link": "about.html#safe-ministry",
       "show": true
     }
   ],

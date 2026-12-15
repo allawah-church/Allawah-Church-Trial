@@ -180,6 +180,18 @@
       if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
     }); }, { rootMargin: '0px 0px -12% 0px' });
     document.querySelectorAll('.rv').forEach(function (el) { rio.observe(el); });
+    // Jumping to a heading: finish the fade-up around it first, so it lands below the menu bar, not under it
+    var settle = function (hash) {
+      var t = hash && hash.length > 1 && document.getElementById(hash.slice(1)); if (!t) return;
+      document.querySelectorAll('.rv').forEach(function (el) {
+        if (el.contains(t) || t.contains(el)) { el.style.transition = 'none'; el.classList.add('in'); rio.unobserve(el); void el.offsetWidth; el.style.transition = ''; }
+      });
+      return t;
+    };
+    document.querySelectorAll('.subnav a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function () { settle(a.getAttribute('href')); });
+    });
+    settle(location.hash);
   } else {
     document.querySelectorAll('.cz').forEach(function (el) { el.classList.add('color'); });
     document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
