@@ -1,0 +1,12 @@
+{
+  "title": "Summer in Psalms",
+  "show": true,
+  "date": "2027-01-03",
+  "when_text": "Each Sunday in January",
+  "description": "Join us each Sunday in Jan as we explore the hope and wisdom of Psalms.",
+  "repeat": "weekly",
+  "monthly_week": "first",
+  "ends_on": "2027-01-31",
+  "term_time": false,
+  "show_on_home": true
+}

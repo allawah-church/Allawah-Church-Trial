@@ -129,7 +129,7 @@
           var img = e.image ? '<div class="ev-img" style="background-image:url(\'' + esc(String(e.image).replace(/^\//, '')) + '\')"></div>' : '';
           var btn = e.button_label && e.button_link ? '<a class="ev-btn" href="' + esc(e.button_link) + '"' + (/^https?:/.test(e.button_link) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(e.button_label) + '</a>' : '';
           return '<article class="ev">' + img + '<div class="ev-body"><div class="ev-date"><span class="ev-d">' + d.getDate() + '</span><span class="ev-m">' + MON[d.getMonth()] + '</span></div>' +
-            '<div class="ev-main"><h3 class="ev-t">' + esc(e.title) + '</h3><p class="ev-when">' + DAYS[d.getDay()] + (t ? ' · ' + esc(t) : '') + '</p>' +
+            '<div class="ev-main"><h3 class="ev-t">' + esc(e.title) + '</h3><p class="ev-when">' + (e.when_text ? esc(e.when_text) : DAYS[d.getDay()] + (t ? ' · ' + esc(t) : '')) + '</p>' +
             (e.location ? '<p class="ev-where">' + esc(e.location) + '</p>' : '') + (e.description ? '<p class="ev-p">' + esc(e.description) + '</p>' : '') + btn + '</div></div></article>';
         }).join('');
         if (sec) sec.hidden = false;

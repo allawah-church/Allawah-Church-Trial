@@ -15,7 +15,7 @@
    "term_time": false,
    "button_label": "Find out more",
    "button_link": "services.html#nights",
-   "show_on_home": true
+   "show_on_home": false
   },
   {
    "title": "Allawah Youth",
@@ -56,7 +56,7 @@
    "repeat": "monthly",
    "monthly_week": "first",
    "term_time": false,
-   "show_on_home": true,
+   "show_on_home": false,
    "button_link": ""
   },
   {
@@ -71,6 +71,31 @@
    "monthly_week": "first",
    "term_time": true,
    "show_on_home": false,
+   "button_link": ""
+  },
+  {
+   "title": "Summer in Psalms",
+   "show": true,
+   "date": "2027-01-03",
+   "when_text": "Each Sunday in January",
+   "description": "Join us each Sunday in Jan as we explore the hope and wisdom of Psalms.",
+   "repeat": "weekly",
+   "monthly_week": "first",
+   "ends_on": "2027-01-31",
+   "term_time": false,
+   "show_on_home": true,
+   "button_link": ""
+  },
+  {
+   "title": "The Welcome Table",
+   "show": true,
+   "date": "2027-01-17",
+   "start_time": "After the service",
+   "description": "New to Allawah? Come share a meal, meet some people and get to know our church community.",
+   "repeat": "none",
+   "monthly_week": "first",
+   "term_time": false,
+   "show_on_home": true,
    "button_link": ""
   }
  ],

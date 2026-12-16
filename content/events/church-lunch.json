@@ -8,5 +8,5 @@
   "repeat": "monthly",
   "monthly_week": "first",
   "term_time": false,
-  "show_on_home": true
+  "show_on_home": false
 }

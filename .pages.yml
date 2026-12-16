@@ -1408,6 +1408,10 @@ content:
     label: End time
     type: string
     description: Optional, e.g. 12:00pm
+  - name: when_text
+    label: Yellow line
+    type: string
+    description: Optional. Replaces the day and time shown in yellow, e.g. Each Sunday in January.
   - name: location
     label: Location
     type: string
