@@ -48,8 +48,8 @@
           "heading": "*Connect*\nGroups",
           "when": "During the week | Various locations",
           "text": "Home Bible studies in Mortdale, Riverwood, Padstow and Oatley.",
-          "image": "images/bible-study.jpg",
-          "image_position": "60% 50%",
+          "image": "images/connect-groups.jpg",
+          "image_position": "15% 20%",
           "anchor": "groups",
           "menu_label": "Connect Groups"
         }
