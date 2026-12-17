@@ -393,6 +393,8 @@ def b_connect_form(b, ctx):
                   if b.get('directions_button', True) else '')
     chips = ''.join(f'<button type="button" class="chip" data-interest="{esc(c)}" aria-pressed="false">{esc(c)}</button>' for c in b.get('interests') or [])
     email = esc(SITE.get('email'))
+    addr = (b.get('form_address') or '').strip()
+    send_to = f' action="{esc(addr)}" method="POST"' if addr.startswith('https://') else ''
     return f'''<section class="page-hero">
   <div class="wrap split" style="align-items:start">
     <div>
@@ -402,7 +404,8 @@ def b_connect_form(b, ctx):
       {facts}{directions}
     </div>
     <div>
-      <form class="form" id="connectForm" data-to="{email}">
+      <form class="form" id="connectForm" data-to="{email}"{send_to}>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <label>Name<input type="text" name="name" autocomplete="name" required></label>
         <label>Email<input type="email" name="email" autocomplete="email" required></label>
         <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
@@ -414,6 +417,8 @@ def b_connect_form(b, ctx):
         <button type="submit" class="btn solid" style="align-self:flex-start">Send</button>
         <p class="privacy">{fmt(b.get('privacy_text'))}</p>
         <div class="thanks" id="thanks" tabindex="-1" hidden>{fmt(b.get('thanks_text'))}</div>
+        <div class="thanks" id="formError" role="alert" tabindex="-1" hidden>Sorry, your message wasn't sent. Please try again, or email us at <a href="mailto:{email}">{email}</a>.</div>
+        <div class="thanks" id="formMail" tabindex="-1" hidden>Your email app should open with your message ready. Press send there to finish. If it didn't open, email us at <a href="mailto:{email}">{email}</a>.</div>
       </form>
     </div>
   </div>

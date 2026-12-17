@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Noto+Sans:wght@300;400;700&family=Lobster&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=0e10caf7ad">
+<link rel="stylesheet" href="styles.css?v=b14b5d1098">
 </head>
 <body>
 <header class="sh">
@@ -40,7 +40,8 @@
       
     </div>
     <div>
-      <form class="form" id="connectForm" data-to="info@allawahchurch.com">
+      <form class="form" id="connectForm" data-to="info@allawahchurch.com" action="https://formspree.io/f/mwlbqjjb" method="POST">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <label>Name<input type="text" name="name" autocomplete="name" required></label>
         <label>Email<input type="email" name="email" autocomplete="email" required></label>
         <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
@@ -51,7 +52,9 @@
         <label>Message<textarea name="message" rows="4"></textarea></label>
         <button type="submit" class="btn solid" style="align-self:flex-start">Send</button>
         <p class="privacy">We only use your details to reply to you. We never share them.</p>
-        <div class="thanks" id="thanks" tabindex="-1" hidden>Thanks! Your email app should open with your message ready — just press send. If it didn&#x27;t, email us at <a href="mailto:info@allawahchurch.com">info@allawahchurch.com</a>.</div>
+        <div class="thanks" id="thanks" tabindex="-1" hidden>Thanks! Your message has been sent. Someone from the team will be in touch soon.</div>
+        <div class="thanks" id="formError" role="alert" tabindex="-1" hidden>Sorry, your message wasn't sent. Please try again, or email us at <a href="mailto:info@allawahchurch.com">info@allawahchurch.com</a>.</div>
+        <div class="thanks" id="formMail" tabindex="-1" hidden>Your email app should open with your message ready. Press send there to finish. If it didn't open, email us at <a href="mailto:info@allawahchurch.com">info@allawahchurch.com</a>.</div>
       </form>
     </div>
   </div>
@@ -79,6 +82,6 @@
     <div class="foot-copy">© 2026 Allawah Community Church</div>
   </div>
 </footer>
-<script src="site.js?v=0e10caf7ad"></script>
+<script src="site.js?v=b14b5d1098"></script>
 </body>
 </html>

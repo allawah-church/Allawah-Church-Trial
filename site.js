@@ -207,15 +207,43 @@
         c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
       });
     });
+    var show = function (id) {
+      ['thanks', 'formError', 'formMail'].forEach(function (n) {
+        var el = document.getElementById(n); if (el) el.hidden = n !== id;
+      });
+      var t = id && document.getElementById(id); if (t) t.focus();
+    };
+    var sending = false;
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var f = form.elements, picks = [];
+      if (sending) return;
+      var f = form.elements, picks = [], endpoint = form.getAttribute('action');
       form.querySelectorAll('.chip[aria-pressed="true"]').forEach(function (c) { picks.push(c.dataset.interest); });
-      var body = 'Name: ' + f.name.value + '\nEmail: ' + f.email.value + (f.phone.value ? '\nPhone: ' + f.phone.value : '') +
-        (picks.length ? '\nInterested in: ' + picks.join(', ') : '') + '\n\n' + f.message.value;
-      location.href = 'mailto:' + (form.getAttribute('data-to') || 'info@allawahchurch.com') + '?subject=' + encodeURIComponent('Connect with us — ' + f.name.value) +
-        '&body=' + encodeURIComponent(body);
-      var t = document.getElementById('thanks'); if (t) { t.hidden = false; t.focus(); }
+      var subject = 'Connect with us — ' + f.name.value;
+
+      // No form address set: open the visitor's own email app
+      if (!endpoint) {
+        var body = 'Name: ' + f.name.value + '\nEmail: ' + f.email.value + (f.phone.value ? '\nPhone: ' + f.phone.value : '') +
+          (picks.length ? '\nInterested in: ' + picks.join(', ') : '') + '\n\n' + f.message.value;
+        location.href = 'mailto:' + (form.getAttribute('data-to') || 'info@allawahchurch.com') + '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(body);
+        show('formMail');
+        return;
+      }
+
+      // Send straight to the church; only say thanks once it has really been accepted
+      var data = new FormData(form), btn = form.querySelector('button[type="submit"]'), label = btn.textContent;
+      if (picks.length) data.append('interested in', picks.join(', '));
+      data.append('_subject', subject);
+      sending = true; btn.disabled = true; btn.textContent = 'Sending…'; show(null);
+      fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } }).then(function (r) {
+        if (!r.ok) throw new Error('not sent');
+        form.reset();
+        form.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+        return 'thanks';
+      }).catch(function () { return 'formError'; }).then(function (id) {
+        sending = false; btn.disabled = false; btn.textContent = label; show(id);
+      });
     });
   }
 

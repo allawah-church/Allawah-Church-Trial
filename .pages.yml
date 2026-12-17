@@ -833,6 +833,10 @@ components:
       label: Privacy line
       type: text
       description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: form_address
+      label: Form address (Formspree)
+      type: string
+      description: Where messages are sent. Leave this as it is unless the church sets up a new Formspree form. If it is empty, the form opens the visitor's own email app instead.
     - name: thanks_text
       label: Thank-you message
       type: text

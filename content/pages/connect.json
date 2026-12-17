@@ -24,7 +24,8 @@
         "Prayer"
       ],
       "privacy_text": "We only use your details to reply to you. We never share them.",
-      "thanks_text": "Thanks! Your email app should open with your message ready — just press send. If it didn't, email us at [info@allawahchurch.com](mailto:info@allawahchurch.com).",
+      "form_address": "https://formspree.io/f/mwlbqjjb",
+      "thanks_text": "Thanks! Your message has been sent. Someone from the team will be in touch soon.",
       "follow_heading": "Follow along",
       "_block": "connect_form"
     }
