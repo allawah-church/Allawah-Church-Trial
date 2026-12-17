@@ -23,7 +23,7 @@
         "Baptism",
         "Prayer"
       ],
-      "privacy_text": "We only use your details to reply to you. We never share them.",
+      "privacy_text": "We only use your details to reply to you. Messages are sent to us through Formspree, our form provider.",
       "form_address": "https://formspree.io/f/mwlbqjjb",
       "thanks_text": "Thanks! Your message has been sent. Someone from the team will be in touch soon.",
       "follow_heading": "Follow along",
