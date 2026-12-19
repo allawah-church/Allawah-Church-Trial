@@ -97,6 +97,19 @@
    "term_time": false,
    "show_on_home": true,
    "button_link": ""
+  },
+  {
+   "title": "The Year that Was",
+   "show": true,
+   "date": "2026-12-27",
+   "start_time": "10:30am",
+   "when_text": "Sunday after Christmas · 10:30am",
+   "description": "A special time to pause, reflect and give thanks. We'll look back on 2026, remember God's faithfulness and prepare our hearts for the year ahead.",
+   "repeat": "none",
+   "monthly_week": "first",
+   "term_time": false,
+   "show_on_home": true,
+   "button_link": ""
   }
  ],
  "terms": []
